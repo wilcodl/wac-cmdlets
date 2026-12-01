@@ -318,7 +318,7 @@ Function Import-WACConnection {
             $connectionsImported = $connections.id
             $connectionsRemove = $connectionsResult.value | Where-Object { $_.name -notin $connectionsImported }
             $connectionsRemove | ForEach-Object {
-                RemoveConnection -Endpoint $Endpoint -ConnectionId $_.name -Credentials $Credential -AccessKey $AccessKey
+                RemoveConnection -Endpoint $Endpoint -ConnectionId $_.name -Credentials $Credentials -AccessKey $AccessKey
             }
         }
     }
